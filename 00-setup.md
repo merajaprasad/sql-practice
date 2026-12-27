@@ -30,7 +30,7 @@ At the end, you should see a row count for each table:
 | orders | 94 |
 | students | 4 |
 | fest_coupons | 30 |
-| seller_a_products | 8 |
+| seller_a_products | 38 |
 | seller_a_buyers | 5 |
 | seller_a_orders | 19 |
 | seller_a_parcels | 6 |
@@ -129,7 +129,7 @@ SELECT * FROM seller_a_products;
 
 <!-- result -->
 
-**Result** (8 rows):
+**Result** (38 rows, first 5 shown):
 
 | product_id | product_code | title | category | price_rupees |
 |---|---|---|---|---|
@@ -138,9 +138,8 @@ SELECT * FROM seller_a_products;
 | 3 | JNS-103 | Black Jeans | jeans | 1299 |
 | 4 | JNS-104 | Grey Jeans | jeans | 999 |
 | 5 | KRT-105 | Anarkali Kurta | kurta | 1799 |
-| 6 | BAG-106 | Laptop Bag | bag | 899 |
-| 7 | SHO-107 | White Sneakers | shoes | 1499 |
-| 8 | SHO-111 | Laptop | Electronic | 100000 |
+
+_… 33 more rows._
 
 <!-- /result -->
 
@@ -191,7 +190,7 @@ _… 14 more rows._
 **Data quirks, put there on purpose so joins and NULLs have something to show:**
 - Orders **1007** and **1011** refer to products **99** and **100**, which don't exist.
 - Order **1006** has `buyer_id = NULL` (a guest checkout).
-- Products **7** and **8** were never ordered. Buyer **5** never ordered.
+- Products **7**, **8** and **101–130** were never ordered. Buyer **5** never ordered.
 - `discount_rs` **NULL** = no coupon used.
 - `delivery_days` **0** = not recorded, **NULL** = not delivered.
 - Orders **1005** and **1008** were shipped in **2 parcels** each.

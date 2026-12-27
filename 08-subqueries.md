@@ -57,7 +57,7 @@ FROM seller_a_products;
 
 | AVG(price_rupees) |
 |---|
-| 13499.1250 |
+| 4020.0789 |
 
 <!-- /result -->
 
@@ -78,11 +78,12 @@ WHERE price_rupees > (SELECT AVG(price_rupees) FROM seller_a_products);
 
 <!-- result -->
 
-**Result** (1 row):
+**Result** (2 rows):
 
 | product_id | product_code | title | category | price_rupees |
 |---|---|---|---|---|
 | 8 | SHO-111 | Laptop | Electronic | 100000 |
+| 122 | BAG-222 | Trolley Bag | bag | 4499 |
 
 <!-- /result -->
 
@@ -105,11 +106,16 @@ ORDER BY price_rupees DESC, product_id;
 
 <!-- result -->
 
-**Result** (1 row):
+**Result** (6 rows):
 
 | product_id | title | price_rupees |
 |---|---|---|
+| 108 | Festive Kurta Set | 2999 |
+| 110 | Pathani Kurta | 1899 |
 | 5 | Anarkali Kurta | 1799 |
+| 106 | Chikankari Kurta | 1599 |
+| 107 | Linen Kurta | 1299 |
+| 109 | Short Kurti | 549 |
 
 <!-- /result -->
 
@@ -128,16 +134,19 @@ GROUP BY category;
 
 <!-- result -->
 
-**Result** (6 rows):
+**Result** (9 rows):
 
 | category | avg_price |
 |---|---|
-| shoes | 1349.0 |
-| dupatta | 299.0 |
-| jeans | 1149.0 |
-| kurta | 1799.0 |
-| bag | 899.0 |
+| shoes | 1513.3 |
+| dupatta | 759.0 |
+| jeans | 1427.6 |
+| kurta | 1690.7 |
+| bag | 1440.7 |
 | Electronic | 100000.0 |
+| shirt | 1399.0 |
+| tshirt | 649.0 |
+| watch | 2749.0 |
 
 <!-- /result -->
 
@@ -191,18 +200,17 @@ FROM seller_a_products;
 
 <!-- result -->
 
-**Result** (8 rows):
+**Result** (38 rows, first 5 shown):
 
 | title | price_rupees | avg_price |
 |---|---|---|
-| Running Shoes | 1199 | 13499.1 |
-| Green Dupatta | 299 | 13499.1 |
-| Black Jeans | 1299 | 13499.1 |
-| Grey Jeans | 999 | 13499.1 |
-| Anarkali Kurta | 1799 | 13499.1 |
-| Laptop Bag | 899 | 13499.1 |
-| White Sneakers | 1499 | 13499.1 |
-| Laptop | 100000 | 13499.1 |
+| Running Shoes | 1199 | 4020.1 |
+| Green Dupatta | 299 | 4020.1 |
+| Black Jeans | 1299 | 4020.1 |
+| Grey Jeans | 999 | 4020.1 |
+| Anarkali Kurta | 1799 | 4020.1 |
+
+_… 33 more rows._
 
 <!-- /result -->
 
@@ -228,18 +236,17 @@ FROM seller_a_products AS p;
 
 <!-- result -->
 
-**Result** (8 rows):
+**Result** (38 rows, first 5 shown):
 
 | title | category | price_rupees | category_avg |
 |---|---|---|---|
-| Running Shoes | shoes | 1199 | 1349.0000 |
-| Green Dupatta | dupatta | 299 | 299.0000 |
-| Black Jeans | jeans | 1299 | 1149.0000 |
-| Grey Jeans | jeans | 999 | 1149.0000 |
-| Anarkali Kurta | kurta | 1799 | 1799.0000 |
-| Laptop Bag | bag | 899 | 899.0000 |
-| White Sneakers | shoes | 1499 | 1349.0000 |
-| Laptop | Electronic | 100000 | 100000.0000 |
+| Running Shoes | shoes | 1199 | 1513.2857 |
+| Green Dupatta | dupatta | 299 | 759.0000 |
+| Black Jeans | jeans | 1299 | 1427.5714 |
+| Grey Jeans | jeans | 999 | 1427.5714 |
+| Anarkali Kurta | kurta | 1799 | 1690.6667 |
+
+_… 33 more rows._
 
 <!-- /result -->
 

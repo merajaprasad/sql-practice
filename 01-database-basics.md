@@ -269,7 +269,7 @@ SELECT * FROM type_demo;
 
 | id | status | is_gift | created_at |
 |---|---|---|---|
-| 1 | paid | 1 | 2026-12-27 14:08:16 |
+| 1 | paid | 1 | 2026-12-27 20:16:43 |
 
 <!-- /result -->
 

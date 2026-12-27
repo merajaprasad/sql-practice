@@ -84,7 +84,7 @@ Example: 4 shirts × 5 sizes (S, M, L, XL, XXL) = 20 product variants.
 ### Data quirks in these tables (on purpose, for practice)
 - Orders **1007** and **1011** point to products **99** and **100**, which don't exist.
 - Order **1006** has no buyer (`buyer_id` is NULL, a guest checkout).
-- Products **7** (White Sneakers) and **8** (Laptop) were never ordered.
+- Products **7** (White Sneakers), **8** (Laptop) and the 30 extra products **101–130** were never ordered (32 products in total).
 - Buyer **5** (Karan) never ordered.
 
 ---
@@ -223,7 +223,7 @@ ON o.product_id = p.product_id;
 
 <!-- result -->
 
-**Result** (19 rows, first 5 shown):
+**Result** (49 rows, first 5 shown):
 
 | product_id | product_code | title | category | price_rupees | order_id | buyer_id | quantity | order_date | discount_rs | delivery_days |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -233,11 +233,11 @@ ON o.product_id = p.product_id;
 | 1 | SHO-101 | Running Shoes | shoes | 1199 | 1006 | NULL | 1 | 1 | 2026-12-06 | 50 | 0 |
 | 1 | SHO-101 | Running Shoes | shoes | 1199 | 1001 | 1 | 1 | 1 | 2026-12-01 | 100 | 3 |
 
-_… 14 more rows._
+_… 44 more rows._
 
 <!-- /result -->
 
-💡 Products 7 and 8 appear with `NULL` order columns because they were never ordered.
+💡 The products that were never ordered (7, 8 and 101–130) appear with `NULL` order columns.
 
 </details>
 
@@ -255,7 +255,7 @@ ON o.product_id = p.product_id;
 
 <!-- result -->
 
-**Result** (19 rows, first 5 shown):
+**Result** (49 rows, first 5 shown):
 
 | order_id | buyer_id | product_id | quantity | order_date | discount_rs | delivery_days | product_code | title | category | price_rupees |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -265,7 +265,7 @@ ON o.product_id = p.product_id;
 | 1006 | NULL | 1 | 1 | 2026-12-06 | 50 | 0 | 1 | SHO-101 | Running Shoes | shoes | 1199 |
 | 1001 | 1 | 1 | 1 | 2026-12-01 | 100 | 3 | 1 | SHO-101 | Running Shoes | shoes | 1199 |
 
-_… 14 more rows._
+_… 44 more rows._
 
 <!-- /result -->
 
@@ -326,7 +326,7 @@ ON p.product_id = o.product_id;
 
 <!-- result -->
 
-**Result** (21 rows, first 5 shown):
+**Result** (51 rows, first 5 shown):
 
 | product_id | title | order_id | order_product_id |
 |---|---|---|---|
@@ -336,11 +336,11 @@ ON p.product_id = o.product_id;
 | 1 | Running Shoes | 1006 | 1 |
 | 1 | Running Shoes | 1001 | 1 |
 
-_… 16 more rows._
+_… 46 more rows._
 
 <!-- /result -->
 
-💡 This gives LEFT JOIN rows + RIGHT JOIN rows. `UNION` removes the duplicate matching rows. Look for products 7 and 8 (no order) **and** orders 1007 and 1011 (no product).
+💡 This gives LEFT JOIN rows + RIGHT JOIN rows. `UNION` removes the duplicate matching rows. Look for the products with no order (7, 8, 101–130) **and** orders 1007 and 1011 (no product). 17 matched + 32 products with no order + 2 orders with no product = 51 rows.
 
 </details>
 
@@ -360,12 +360,17 @@ ORDER BY o.order_id;
 
 <!-- result -->
 
-**Result** (2 rows):
+**Result** (32 rows, first 5 shown):
 
 | product_id | product_code | title | category | price_rupees | order_id | buyer_id | quantity | order_date | discount_rs | delivery_days |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 7 | SHO-107 | White Sneakers | shoes | 1499 | NULL | NULL | NULL | NULL | NULL | NULL | NULL |
 | 8 | SHO-111 | Laptop | Electronic | 100000 | NULL | NULL | NULL | NULL | NULL | NULL | NULL |
+| 101 | SHO-201 | Trail Running Shoes | shoes | 2499 | NULL | NULL | NULL | NULL | NULL | NULL | NULL |
+| 102 | SHO-202 | Canvas Sneakers | shoes | 999 | NULL | NULL | NULL | NULL | NULL | NULL | NULL |
+| 103 | SHO-203 | Leather Boots | shoes | 3299 | NULL | NULL | NULL | NULL | NULL | NULL | NULL |
+
+_… 27 more rows._
 
 <!-- /result -->
 
@@ -392,7 +397,7 @@ WHERE o.order_id IS NULL;
 
 | rows_found |
 |---|
-| 2 |
+| 32 |
 
 <!-- /result -->
 
@@ -417,7 +422,7 @@ ORDER BY p.product_id;
 
 <!-- result -->
 
-**Result** (8 rows):
+**Result** (38 rows, first 5 shown):
 
 | product_id | joined_rows | real_orders |
 |---|---|---|
@@ -426,13 +431,12 @@ ORDER BY p.product_id;
 | 3 | 3 | 3 |
 | 4 | 3 | 3 |
 | 5 | 4 | 4 |
-| 6 | 1 | 1 |
-| 7 | 1 | 0 |
-| 8 | 1 | 0 |
+
+_… 33 more rows._
 
 <!-- /result -->
 
-💡 For products 7 and 8, `COUNT(*)` = 1 (the NULL-filled row) but `COUNT(o.order_id)` = 0. After a LEFT JOIN, count a column from the right table.
+💡 For products with no orders (7, 8, 101–130), `COUNT(*)` = 1 (the NULL-filled row) but `COUNT(o.order_id)` = 0. After a LEFT JOIN, count a column from the right table.
 
 </details>
 
@@ -582,16 +586,19 @@ ORDER BY p.category;
 
 <!-- result -->
 
-**Result** (6 rows):
+**Result** (9 rows):
 
 | category | products | orders |
 |---|---|---|
-| bag | 1 | 1 |
-| dupatta | 1 | 1 |
+| bag | 6 | 1 |
+| dupatta | 5 | 1 |
 | Electronic | 1 | 0 |
-| jeans | 2 | 6 |
-| kurta | 1 | 4 |
-| shoes | 2 | 5 |
+| jeans | 7 | 6 |
+| kurta | 6 | 4 |
+| shirt | 2 | 0 |
+| shoes | 7 | 5 |
+| tshirt | 2 | 0 |
+| watch | 2 | 0 |
 
 <!-- /result -->
 
@@ -767,7 +774,7 @@ ON p.product_id = o.product_id AND o.order_date >= '2026-03-01';
 
 | products_listed | march_orders |
 |---|---|
-| 8 | 15 |
+| 38 | 15 |
 
 <!-- /result -->
 
@@ -946,11 +953,11 @@ JOIN seller_a_orders;
 
 | COUNT(*) |
 |---|
-| 152 |
+| 722 |
 
 <!-- /result -->
 
-💡 8 products × 19 orders = 152. In MySQL, `JOIN` with no `ON` is a cross join. You can also write `CROSS JOIN`.
+💡 38 products × 19 orders = 722. In MySQL, `JOIN` with no `ON` is a cross join. You can also write `CROSS JOIN`.
 
 </details>
 

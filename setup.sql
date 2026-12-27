@@ -242,6 +242,43 @@ VALUES
 (7, 'SHO-107', 'White Sneakers', 'shoes', 1499),
 (8, 'SHO-111', 'Laptop', 'Electronic', 100000);   -- never ordered
 
+-- 30 more products (ids 101-130) for extra practice.
+-- None of them have orders yet. id 100 is skipped on purpose:
+-- order 1011 points to product 100 as a "product that doesn't exist" example.
+INSERT INTO seller_a_products
+(product_id, product_code, title, category, price_rupees)
+VALUES
+(101, 'SHO-201', 'Trail Running Shoes', 'shoes', 2499),
+(102, 'SHO-202', 'Canvas Sneakers', 'shoes', 999),
+(103, 'SHO-203', 'Leather Boots', 'shoes', 3299),
+(104, 'SHO-204', 'Flip Flops', 'shoes', 299),
+(105, 'SHO-205', 'Kolhapuri Chappal', 'shoes', 799),
+(106, 'KRT-206', 'Chikankari Kurta', 'kurta', 1599),
+(107, 'KRT-207', 'Linen Kurta', 'kurta', 1299),
+(108, 'KRT-208', 'Festive Kurta Set', 'kurta', 2999),
+(109, 'KRT-209', 'Short Kurti', 'kurta', 549),
+(110, 'KRT-210', 'Pathani Kurta', 'kurta', 1899),
+(111, 'JNS-211', 'Slim Fit Jeans', 'jeans', 1499),
+(112, 'JNS-212', 'Bootcut Jeans', 'jeans', 1399),
+(113, 'JNS-213', 'Mom Fit Jeans', 'jeans', 1699),
+(114, 'JNS-214', 'Stretch Skinny Jeans', 'jeans', 1199),
+(115, 'JNS-215', 'Baggy Jeans', 'jeans', 1899),
+(116, 'DUP-216', 'Phulkari Dupatta', 'dupatta', 899),
+(117, 'DUP-217', 'Chiffon Dupatta', 'dupatta', 349),
+(118, 'DUP-218', 'Banarasi Dupatta', 'dupatta', 1999),
+(119, 'DUP-219', 'Cotton Dupatta', 'dupatta', 249),
+(120, 'BAG-220', 'Sling Bag', 'bag', 799),
+(121, 'BAG-221', 'Tote Bag', 'bag', 649),
+(122, 'BAG-222', 'Trolley Bag', 'bag', 4499),
+(123, 'BAG-223', 'College Backpack', 'bag', 1199),
+(124, 'BAG-224', 'Clutch Purse', 'bag', 599),
+(125, 'SHT-225', 'Denim Shirt', 'shirt', 1299),
+(126, 'SHT-226', 'Linen Shirt', 'shirt', 1499),
+(127, 'TSH-227', 'Graphic T-Shirt', 'tshirt', 499),
+(128, 'TSH-228', 'Polo T-Shirt', 'tshirt', 799),
+(129, 'WAT-229', 'Smart Watch', 'watch', 3999),
+(130, 'WAT-230', 'Digital Sports Watch', 'watch', 1499);
+
 INSERT INTO seller_a_buyers
 (buyer_id, buyer_name, city)
 VALUES
